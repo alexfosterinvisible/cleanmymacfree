@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CleanMYmacFree — Wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sketch.css">
+<style>
+  body { background: #ece4cf; }
+  .canvas-header {
+    padding: 18px 28px;
+    font-family: 'Caveat', cursive;
+  }
+  .canvas-header h1 { font-size: 42px; margin: 0; line-height: 1; }
+  .canvas-header p { font-family: 'Kalam'; font-size: 14px; color: var(--ink-3); margin: 4px 0 0; max-width: 780px; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="wireframes.jsx"></script>
+<script type="text/babel">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+
+const AW = 920;
+const AH = 615;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="CleanMYmacFree"
+      subtitle="Open-source Mac care — wireframes & feature inventory for agent delegation. Sketched, not final."
+    >
+      <DCSection id="overview" title="Feature map · start here">
+        <DCArtboard id="map" label="Feature inventory & module map" width={AW} height={AH}>
+          <FeatureMap />
+        </DCArtboard>
+        <DCArtboard id="onboard" label="Onboarding · first run + permissions" width={AW} height={AH}>
+          <Onboarding />
+        </DCArtboard>
+        <DCArtboard id="menu" label="Menu bar · ambient system monitor" width={320} height={AH}>
+          <div style={{padding:'30px 20px', display:'flex', justifyContent:'center'}}>
+            <MenuBar />
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="smart" title="Smart Care · 4 states (pre → during → review → after)">
+        <DCArtboard id="sc-pre" label="1 · Pre-scan (empty / idle)" width={AW} height={AH}>
+          <SmartCarePre />
+        </DCArtboard>
+        <DCArtboard id="sc-during" label="2 · During scan (progress)" width={AW} height={AH}>
+          <SmartCareDuring />
+        </DCArtboard>
+        <DCArtboard id="sc-review" label="3 · Review findings (user confirm)" width={AW} height={AH}>
+          <SmartCareReview />
+        </DCArtboard>
+        <DCArtboard id="sc-after" label="4 · After (recap + celebrate)" width={AW} height={AH}>
+          <SmartCareAfter />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="cleanup" title="Cleanup · junk + caches + attachments">
+        <DCArtboard id="cl-pre" label="Pre-scan · category overview" width={AW} height={AH}>
+          <CleanupPre />
+        </DCArtboard>
+        <DCArtboard id="cl-review" label="Review · category + file drill-down" width={AW} height={AH}>
+          <CleanupReview />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="protect" title="Protection · malware + privacy + permissions">
+        <DCArtboard id="pr-pre" label="Pre-scan · monitor toggles + depth" width={AW} height={AH}>
+          <ProtectionPre />
+        </DCArtboard>
+        <DCArtboard id="pr-review" label="Review · threats surface urgently" width={AW} height={AH}>
+          <ProtectionReview />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="perf" title="Performance · maintenance + memory + battery">
+        <DCArtboard id="pf-pre" label="Pre-run · live vitals + recommendations" width={AW} height={AH}>
+          <PerfPre />
+        </DCArtboard>
+        <DCArtboard id="pf-after" label="After · recap + persistent offenders" width={AW} height={AH}>
+          <PerfAfter />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="rest" title="Other modules · single-view wireframes">
+        <DCArtboard id="apps" label="Applications · uninstall + update + leftovers" width={AW} height={AH}>
+          <AppsView />
+        </DCArtboard>
+        <DCArtboard id="space" label="Space Lens · treemap storage visualizer" width={AW} height={AH}>
+          <SpaceLens />
+        </DCArtboard>
+        <DCArtboard id="cloud" label="Cloud Cleanup · iCloud/Drive/Dropbox" width={AW} height={AH}>
+          <CloudCleanup />
+        </DCArtboard>
+        <DCArtboard id="clutter" label="My Clutter · duplicates + similar photos" width={AW} height={AH}>
+          <MyClutter />
+        </DCArtboard>
+        <DCArtboard id="settings" label="Settings · schedule + ignore list" width={AW} height={AH}>
+          <Settings />
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+function FeatureMap() {
+  const modules = [
+    ['Smart Care', '5-action one-click pass', ['junk sweep','malware scan','perf tasks','app updates','duplicates']],
+    ['Cleanup', 'safe file-level removal', ['system junk','user caches','trash bins','mail attachments','language files']],
+    ['Protection', 'malware + privacy + perms', ['Moonlock-style scanner','real-time monitor','browser/recent traces','app permission groups']],
+    ['Performance', 'tune-up tasks', ['free RAM','purgeable space','DNS flush','Spotlight reindex','login items','hung apps','heavy consumers','battery health']],
+    ['Applications', 'uninstall + update', ['complete uninstall','leftover finder','bulk updater','32-bit/unused flags']],
+    ['Space Lens', 'visual storage map', ['treemap view','largest files','drag-to-trash','reveal in Finder']],
+    ['Cloud Cleanup', 'remote dedupe', ['iCloud','Google Drive','Dropbox','OneDrive','oversize/duplicate/stale']],
+    ['My Clutter', 'soft declutter', ['duplicates','similar photos','screenshots','old downloads','video junk']],
+  ];
+  return (
+    <div style={{padding:28, height:'100%', background:'var(--paper)', overflow:'auto'}}>
+      <div className="hand" style={{fontSize:36, lineHeight:1}}>The map</div>
+      <div className="ct-sub" style={{marginBottom:14}}>8 modules + menu bar + onboarding. Each module has pre / during / review / after states where it makes sense. Clone as a starting point — we'll fan out to agents after review.</div>
+      <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:12}}>
+        {modules.map(([n,t,subs])=>(
+          <div key={n} className="card">
+            <div className="between" style={{marginBottom:4}}>
+              <span className="card-title">{n}</span>
+              <span className="tiny muted">{subs.length} tools</span>
+            </div>
+            <div className="tiny muted" style={{marginBottom:6}}>{t}</div>
+            <div style={{display:'flex', flexWrap:'wrap', gap:4}}>
+              {subs.map(s=><span key={s} className="tag">{s}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="note" style={{marginTop:14}}>
+        Principle: local-first (no account), transparent (show what's being deleted), undoable (quarantine before remove), respectful (no dark patterns, no upsell popups). OSS means the signature DB + scan rules are publicly auditable.
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
